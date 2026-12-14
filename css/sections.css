@@ -1,0 +1,82 @@
+.hero { max-width: 1080px; margin: 0 auto; padding: 56px 20px 32px; display: grid; gap: 40px; align-items: center; min-height: 90svh }
+.hero h1 { font-size: clamp(2.4rem, 8vw, 4.2rem); color: var(--crimson); margin-bottom: 16px }
+.hero-photo { background: var(--paper); padding: 12px 12px 6px; rotate: 2deg; box-shadow: 0 20px 40px #2b121833 }
+.hero-photo img { width: 100%; aspect-ratio: 4/3; object-fit: cover }
+.hero-photo figcaption { font: 1.5rem Caveat, cursive; text-align: center; padding: 6px }
+#counter { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px 8px; margin: 28px 0 8px; max-width: 420px }
+#counter b { display: block; font: 700 2.3rem/1 Playfair, serif; font-variant-numeric: lining-nums tabular-nums }
+#counter span { font-size: .85rem }
+.since { font: 1.3rem Caveat, cursive; color: var(--rose) }
+@media (min-width: 840px) { .hero { grid-template-columns: 1fr 1.15fr } }
+
+/* timeline na parang kalsada */
+.road { position: relative; margin-top: 48px }
+.road::before, .road-fill { content: ""; position: absolute; top: 0; bottom: 0; left: 8px; width: 10px; border-radius: 6px }
+.road::before { background: #2b121822 }
+.road-fill { background: linear-gradient(var(--gold), var(--rose)); transform-origin: top; transform: scaleY(0); box-shadow: 0 0 14px #d4af3788 }
+.road::after { content: ""; position: absolute; top: 0; bottom: 0; left: 12px; border-left: 2px dashed var(--paper) }
+#timeline { list-style: none }
+#timeline li { display: grid; gap: 16px; padding: 0 0 56px 40px }
+.pic { border: 0; background: var(--paper); padding: 10px; box-shadow: 0 12px 28px #2b121826; justify-self: start; width: 100%; max-width: 360px }
+.pic img { width: 100%; aspect-ratio: 4/5; object-fit: cover; object-position: 50% 40% }
+#timeline small { color: var(--rose); font-weight: 600 }
+#timeline h3 { font-size: 1.6rem; margin: 2px 0 8px }
+@media (min-width: 760px) {
+  .road::before, .road-fill { left: calc(50% - 5px) }
+  .road::after { left: calc(50% - 1px) }
+  #timeline li { grid-template-columns: 1fr 1fr; gap: 96px; align-items: center; padding-left: 0 }
+  #timeline .pic { justify-self: end }
+  #timeline li:nth-child(even) .pic { order: 2; justify-self: start }
+  #timeline li:nth-child(even) div { text-align: right }
+}
+
+/* sulat */
+#letters { display: grid; gap: 24px; max-width: 720px; margin: 36px auto 0 }
+@media (min-width: 600px) { #letters { grid-template-columns: 1fr 1fr } }
+.mail { position: relative; aspect-ratio: 3/2; border: 1px solid #d4af3777; background: var(--paper); display: flex;
+  align-items: flex-end; justify-content: center; padding: 16px; box-shadow: 0 10px 24px #2b12181f; transition: translate .2s }
+.mail:hover { translate: 0 -5px }
+.mail::before { content: ""; position: absolute; inset: 0 0 45%; background: var(--pink); clip-path: polygon(0 0, 100% 0, 50% 100%) }
+.mail i { position: absolute; top: 45%; left: 50%; translate: -50% -50%; width: 40px; height: 40px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #d62849, #7d1025 75%); box-shadow: 0 3px 6px #0005 }
+.mail span { font: 1.35rem/1.15 Caveat, cursive; text-align: center; margin-bottom: -6px }
+
+/* garapon */
+#garapon { text-align: center }
+#jar { position: relative; width: 170px; height: 220px; margin-top: 32px; border: 0; background: none }
+#jar:active { rotate: -4deg }
+.lid { position: absolute; top: 0; left: 30px; right: 30px; height: 28px; border-radius: 5px; background: linear-gradient(var(--champagne), var(--gold)) }
+.glass { position: absolute; inset: 30px 0 0; border: 3px solid #fff; border-radius: 34px 34px 40px 40px; overflow: hidden;
+  background:
+    radial-gradient(ellipse 30px 11px at 30% 88%, var(--rose) 98%, #0000),
+    radial-gradient(ellipse 30px 11px at 68% 84%, #f4a6bd 98%, #0000),
+    radial-gradient(ellipse 30px 11px at 48% 72%, var(--crimson) 98%, #0000),
+    radial-gradient(ellipse 30px 11px at 22% 62%, #f4a6bd 98%, #0000),
+    radial-gradient(ellipse 30px 11px at 76% 60%, var(--crimson) 98%, #0000),
+    radial-gradient(ellipse 30px 11px at 55% 47%, var(--rose) 98%, #0000),
+    #ffffff88;
+  box-shadow: inset 14px 0 20px #fff, 0 16px 30px #9e1b3233 }
+#reason { min-height: 3.4em; max-width: 30ch; margin: 24px auto 0; font: 2rem/1.25 Caveat, cursive; color: var(--crimson) }
+#reason.pop { animation: pop .4s ease-out }
+@keyframes pop { from { scale: .8; opacity: 0 } }
+
+/* bucket list */
+#bucket { max-width: 620px }
+#todo { list-style: none; margin: 32px 0 20px }
+#todo li { border-bottom: 1px dashed #9e1b3255 }
+#todo label { display: flex; gap: 14px; padding: 14px 4px; cursor: pointer }
+#todo input { width: 22px; height: 22px; flex: none; accent-color: var(--rose); margin-top: 2px }
+#todo input:checked + span { text-decoration: line-through; opacity: .55 }
+#todo-form { display: flex; gap: 8px }
+#todo-input { flex: 1; min-width: 0; padding: 10px 14px; border: 1px solid #9e1b3255; border-radius: 6px; background: var(--paper) }
+#todo-form button, .btn, #filters button { border: 1px solid var(--crimson); background: none; color: var(--crimson); border-radius: 30px; padding: 8px 18px; font-weight: 600 }
+
+footer { text-align: center; padding: 56px 20px 100px; background: var(--ink); color: var(--champagne) }
+footer p { font: italic 1.6rem Playfair, serif }
+footer .sign { font: 2.4rem Caveat, cursive }
+.tools { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 32px }
+.tools .btn { color: var(--champagne); border-color: #f3e5ab66; font-size: .85rem }
+#music { position: fixed; right: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 10; background: var(--paper);
+  border: 1px solid var(--gold); border-radius: 30px; padding: 8px 16px; font-size: .85rem; box-shadow: 0 6px 16px #0003 }
+body.editing [data-edit] { outline: 2px dashed var(--gold); outline-offset: 3px; cursor: text }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important } }

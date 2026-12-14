@@ -1,0 +1,11 @@
+PAANO BUKSAN
+I-unzip muna, tapos buksan yung index.html.
+
+SAAN MAG-EDIT
+js/data.js  - lahat ng captions, sulat, rason, bucket list, timeline
+css/        - itsura
+images/     - mga picture
+
+Yung "Customize" at "+ Add Our Photo" sa pinaka baba ay naka save lang
+sa browser/phone na ginamit mo. Kung gusto mong makita niya, sa data.js
+ka mag-edit at sa images/ ka maglagay.
