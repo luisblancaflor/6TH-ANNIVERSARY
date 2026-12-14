@@ -8,7 +8,7 @@ const PHOTOS = [
   ['hearts-filter','una','Yung may mga puso sa ulo natin. Ang cute mo na talaga noon pa, ako lang yung nagbago haha.'],
   ['timezone-booth','una','Timezone days! Anim na shots, iba iba trip natin, pero ikaw pa din pinakamaganda sa lahat.'],
   ['instax-dinner','una','Isang instax lang to pero tinatago ko yung pakiramdam. Ang saya kumain basta ikaw kaharap.'],
-  ['faceswap','una','Nagpalit tayo ng mukha baby hahaha. Kahit anong itsura, ikaw pa din pipiliin ko.'],
+  ['faceswap','una','Anong filter to baby hahaha. Kahit anong itsura, ikaw pa din pipiliin ko.'],
   ['halik-sa-ulo','una','Yung mga tahimik na moment na ganito, dito ako pinaka kampante.'],
 
   ['ride-peace','rides','Peace sign ka pa habang nakakurbada tayo haha. Masaya ako, nag enjoy ako, at nakakawala talaga ng stress pag kasama ka sa rides.'],
@@ -40,12 +40,12 @@ const PHOTOS = [
 ];
 
 const TIMELINE = [
-  ['Year 1','2020','Dito nagsimula','senior-high','December 15, 2020. Sobrang happy ko na nakilala kita baby. Simula non iba na yung mga araw ko.'],
-  ['Year 2','2021','Natututo pa','hearts-filter','Madami pa tayong hindi alam noon, madalas makulit, minsan may tampuhan. Pero pinili natin ulit yung isat isa.'],
-  ['Year 3','2022','Mas kilala na kita','timezone-booth','Alam ko na kung kailan ka gutom at kung kailan ka lang gusto ng lambing. Minsan sabay pa haha.'],
-  ['Year 4','2023','Kahit mahirap','instax-dinner','May mga pagkukulang ako, alam ko yon. Pero nandyan ka pa din, at hindi ko yon makakalimutan.'],
-  ['Year 5','2024 to 2025','Byahe nang byahe','ride-kurbada','Rides, kain, tambay. Ang sarap ng buhay pag ikaw yung angkas ko.'],
-  ['Year 6','2026','Anim na taon na','prinsipe-prinsesa','Anim na taon bebe. Ikaw pa din, at ikaw pa din sa mga susunod.'],
+  ['Dito nagsimula','senior-high','Sobrang happy ko na nakilala kita baby. Simula non iba na yung mga araw ko.'],
+  ['Natututo pa','hearts-filter','Madami pa tayong hindi alam noon, madalas makulit, minsan may tampuhan. Pero pinili natin ulit yung isat isa.'],
+  ['Mas kilala na kita','timezone-booth','Alam ko na kung kailan ka gutom at kung kailan ka lang gusto ng lambing. Minsan sabay pa haha.'],
+  ['Kahit mahirap','instax-dinner','May mga pagkukulang ako, alam ko yon. Pero nandyan ka pa din, at hindi ko yon makakalimutan.'],
+  ['Byahe nang byahe','ride-kurbada','Rides, kain, tambay. Ang sarap ng buhay pag ikaw yung angkas ko.'],
+  ['Anim na taon na','prinsipe-prinsesa','Anim na taon bebe. Ikaw pa din, at ikaw pa din sa mga susunod.'],
 ];
 
 const LETTERS = [
@@ -82,11 +82,13 @@ Proud ako sayo, kahit hindi mo ramdam ngayon. Kung gusto mo mag kwento, makikini
   ['smile','Pag gusto mong ngumiti',
 `Bebe,
 
-Alalahanin mo yung nagpalit tayo ng mukha sa filter. Ang panget nating dalawa don, aminin mo.
+Ngiti ka naman dyan.
 
-Tapos yung ako nakadila sa kotse habang ikaw todo project.
+Alam mo bang ang cute mo kahit nakasimangot ka? Pero mas maganda ka pag nakangiti, kaya wag mo na ipagdamot.
 
-Oh diba, ngumiti ka na. Ang ganda mo pag ganyan.`],
+Iniisip kita ngayon. Oo ikaw, yung nagbabasa na kunwari hindi kinikilig.
+
+May utang akong yakap at libreng kain sayo. Screenshot mo to tapos singilin mo ako.`],
 ];
 
 const REASONS = [

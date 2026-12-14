@@ -19,7 +19,6 @@
 #timeline li { display: grid; gap: 16px; padding: 0 0 56px 40px }
 .pic { border: 0; background: var(--paper); padding: 10px; box-shadow: 0 12px 28px #2b121826; justify-self: start; width: 100%; max-width: 360px }
 .pic img { width: 100%; aspect-ratio: 4/5; object-fit: cover; object-position: 50% 40% }
-#timeline small { color: var(--rose); font-weight: 600 }
 #timeline h3 { font-size: 1.6rem; margin: 2px 0 8px }
 @media (min-width: 760px) {
   .road::before, .road-fill { left: calc(50% - 5px) }

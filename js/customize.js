@@ -1,5 +1,5 @@
 // Customize = pwede i-type direkta yung mga text. Add photo = dagdag picture.
-// Naka save lang sa browser na ginamit mo.
+// Text edits: sa browser lang. Photos: sa GitHub kung naka connect.
 (() => {
   const btn = $('#customize');
   const saved = () => store.get('text', {});
@@ -33,13 +33,33 @@
     const reader = new FileReader();
     reader.onload = () => {
       const img = new Image();
-      img.onload = () => {
-        const k = Math.min(1, 1000 / Math.max(img.width, img.height));
+      img.onload = async () => {
+        const k = Math.min(1, 1200 / Math.max(img.width, img.height));
         const c = make('canvas', { width: img.width * k, height: img.height * k });
         c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
         const text = prompt('Caption para sa picture:', '') || 'Bagong memory natin';
+        const src = c.toDataURL('image/jpeg', .8);
+
+        if (GitHub.ready()) {
+          const label = $('#upload').parentElement.firstChild;
+          label.textContent = 'Uploading... ';
+          $('#upload').disabled = true;
+          try {
+            const photo = await GitHub.upload(src, text);
+            Gallery.add({ ...photo, src }); // src muna habang nagde-deploy pa
+            $('#litrato').scrollIntoView();
+            alert('Na-upload na sa GitHub! Mga ilang minuto bago makita sa ibang phone.');
+            return;
+          } catch (err) {
+            alert(`Hindi na-upload (${err.message}). Ise-save ko muna sa phone na to.`);
+          } finally {
+            label.textContent = '+ Add Our Photo';
+            $('#upload').disabled = false;
+          }
+        }
+
         const added = store.get('added', []);
-        added.push({ id: 'new' + Date.now(), text, src: c.toDataURL('image/jpeg', .75) });
+        added.push({ id: 'new' + Date.now(), text, src });
         if (!store.set('added', added)) return alert('Puno na yung storage ng browser, hindi na-save.');
         Gallery.render();
         $('#litrato').scrollIntoView();
@@ -49,6 +69,15 @@
     };
     reader.readAsDataURL(file);
   });
+
+  const gh = $('#github');
+  const label = () => gh.textContent = GitHub.ready() ? 'Disconnect GitHub' : 'Connect GitHub';
+  gh.addEventListener('click', async () => {
+    if (GitHub.ready()) GitHub.disconnect();
+    else if (await GitHub.connect()) alert('Connected! Pag nag Add Photo ka, diretso na sa GitHub.');
+    label();
+  });
+  label();
 
   apply();
 })();

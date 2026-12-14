@@ -1,6 +1,6 @@
 (() => {
   const list = $('#timeline');
-  TIMELINE.forEach(([year, date, title, img, text], i) => {
+  TIMELINE.forEach(([title, img, text], i) => {
     const note = PHOTOS.find(p => p[0] === img);
     const pic = make('button', { type: 'button', className: 'pic' },
       make('img', { src: `images/thumbs/${img}.jpg`, alt: note ? note[2] : title, loading: 'lazy' }));
@@ -8,7 +8,6 @@
     const body = make('p', { textContent: text });
     body.dataset.edit = 'time' + i;
     list.append(make('li', {}, pic, make('div', {},
-      make('small', { textContent: `${year}, ${date}` }),
       make('h3', { textContent: title }), body)));
   });
 

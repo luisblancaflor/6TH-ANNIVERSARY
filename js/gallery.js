@@ -2,9 +2,11 @@ const Gallery = (() => {
   const wall = $('#wall'), box = $('#lightbox');
   const groups = { all: 'Lahat', una: 'Noong una', rides: 'Rides', dates: 'Dates', kulit: 'Kulitan', bago: 'Dinagdag' };
   let filter = 'all', view = [], at = 0;
+  let uploaded = []; // galing sa data/added.json ng repo
 
   const all = () => [
     ...PHOTOS.map(([id, cat, text]) => ({ id, cat, text, thumb: `images/thumbs/${id}.jpg`, full: `images/${id}.jpg` })),
+    ...uploaded.map(p => ({ ...p, cat: 'bago', thumb: p.src || p.path, full: p.src || p.path })),
     ...store.get('added', []).map(p => ({ ...p, cat: 'bago', thumb: p.src, full: p.src })),
   ];
   const caption = p => store.get('text', {})['photo_' + p.id] || p.text;
@@ -15,8 +17,9 @@ const Gallery = (() => {
     wall.replaceChildren(...view.map(p => {
       const cap = make('p', { textContent: caption(p) });
       cap.dataset.edit = 'photo_' + p.id;
-      const btn = make('button', { type: 'button' },
-        make('img', { src: p.thumb, alt: caption(p), loading: 'lazy' }));
+      const img = make('img', { src: p.thumb, alt: caption(p), loading: 'lazy' });
+      img.onerror = () => { img.onerror = null; img.src = p.full; };
+      const btn = make('button', { type: 'button' }, img);
       btn.dataset.open = p.id;
       return make('figure', {}, btn, cap);
     }));
@@ -61,7 +64,13 @@ const Gallery = (() => {
   });
 
   render();
-  return { render };
+  // gagana lang pag naka host (hindi pag binuksan as file)
+  fetch('data/added.json', { cache: 'no-store' })
+    .then(r => r.ok ? r.json() : [])
+    .then(list => { uploaded.push(...list.filter(p => !uploaded.some(u => u.id === p.id))); render(); })
+    .catch(() => {});
+
+  return { render, add(photo) { uploaded.push(photo); render(); } };
 })();
 
 // pang isara ng kahit anong dialog
