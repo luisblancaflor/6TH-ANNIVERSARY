@@ -1,0 +1,17 @@
+/* voice messages */
+#boses { max-width: 720px; padding-top: 40px; padding-bottom: 24px }
+.voice { display: grid; grid-template-columns: auto 1fr; gap: 4px 18px; align-items: center; margin-top: 24px;
+  padding: 20px; background: var(--paper); border: 1px solid #d4af3777; box-shadow: 0 12px 28px #2b121826 }
+.voice h3 { font: 1.6rem/1.2 Caveat, cursive; color: var(--crimson) }
+.voice button { grid-row: span 2; width: 68px; height: 68px; border: 0; border-radius: 50% 46% 52% 48%; display: grid; place-items: center;
+  background: radial-gradient(circle at 35% 30%, #d62849, #7d1025 75%); box-shadow: 0 5px 12px #0004, inset 0 0 0 5px #d4af3766 }
+.voice button::before { content: ""; border-left: 18px solid var(--champagne); border-block: 11px solid transparent; margin-left: 5px }
+.voice.playing button::before { width: 18px; height: 22px; margin: 0; border: solid var(--champagne); border-width: 0 6px }
+.track { display: flex; align-items: center; gap: 12px }
+.track input { flex: 1; min-width: 0; height: 28px; appearance: none; background: transparent; cursor: pointer }
+.track input::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--rose) var(--done, 0%), var(--pink) var(--done, 0%)) }
+.track input::-webkit-slider-thumb { appearance: none; width: 16px; height: 16px; margin-top: -5px; border-radius: 50%; background: var(--gold) }
+.track input::-moz-range-track { height: 6px; border-radius: 3px; background: var(--pink) }
+.track input::-moz-range-progress { height: 6px; border-radius: 3px; background: var(--rose) }
+.track input::-moz-range-thumb { width: 16px; height: 16px; border: 0; background: var(--gold) }
+.track time { font-size: .85rem; font-variant-numeric: tabular-nums }
